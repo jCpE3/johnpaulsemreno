@@ -1,0 +1,7 @@
+# Keep git from touching line endings in binary files (important on Windows).
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.woff2 binary

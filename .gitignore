@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules
+dist
+
+# never published: the real Resume and CV, and local secrets
+private/
+.env*
+
+# editor, OS and tool leftovers
+.vscode/
+.idea/
+.vercel
+.DS_Store
+Thumbs.db
+*.log
+*.zip
