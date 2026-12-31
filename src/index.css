@@ -122,11 +122,38 @@ body {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(0, 5%, 0); }
 }
+/* Idle motion that makes the portrait and speech bubbles feel alive (transform only) */
+.float { animation: float 6s ease-in-out infinite; }
+.float-slow { animation: float 7.5s ease-in-out -2.5s infinite; }
+.breathe { transform-origin: bottom center; animation: breathe 5s ease-in-out infinite; }
+@keyframes float {
+  50% { transform: translate3d(0, -7px, 0); }
+}
+@keyframes breathe {
+  50% { transform: scale(1.02); }
+}
+
+/* White diagonal stripe that sweeps across the navbar Resume button now and then */
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset-block: -20%;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: sheen 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sheen {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  45%, 100% { transform: translateX(420%) skewX(-20deg); }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .stage-flow, .stage-glow, .wave-rise, .wave-bob, .wave {
+  .stage-flow, .stage-glow, .wave-rise, .wave-bob, .wave, .float, .float-slow, .breathe, .sheen::after {
     animation: none;
   }
 }
@@ -273,6 +300,14 @@ body {
   /* no blur here, so the header needs a solid look or content shows through it */
   body header { background-color: rgb(244 249 255 / 0.96) !important; }
   html.dark body header { background-color: rgb(6 14 38 / 0.96) !important; }
+}
+
+/* Navbar name and Resume button fade in and out. This is unlayered CSS with a class, so it
+   wins over the global "a, button" transition below and over Tailwind's transition utilities. */
+a.fade {
+  transition:
+    opacity 0.5s ease, visibility 0.5s,
+    color 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 
 /* Motion for clicks, hovers and popups. Plain CSS, so it adds no JavaScript.

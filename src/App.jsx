@@ -9,6 +9,7 @@ import ProjectCard from './components/ProjectCard.jsx'
 import ViewMore from './components/ViewMore.jsx'
 import Certificate from './components/Certificate.jsx'
 import Badges from './components/Badges.jsx'
+import About from './components/About.jsx'
 import JournalDialog from './components/JournalDialog.jsx'
 import ProjectDialog from './components/ProjectDialog.jsx'
 import Education from './components/Education.jsx'
@@ -110,9 +111,7 @@ export default function App({ ready = true }) {
 
             {about.length > 0 && (
               <Section id="about" title="About">
-                <div className="max-w-2xl space-y-4 text-slate-700 dark:text-slate-300">
-                  {about.map((text, i) => <Reveal key={text} delay={i * 0.1}><p>{text}</p></Reveal>)}
-                </div>
+                <About text={about} photo={profile.aboutPhoto} name={profile.name} />
               </Section>
             )}
 

@@ -10,6 +10,7 @@ export const profile = {
     'Computer Engineering Technology student specializing in Network Engineering, with 300+ hours of hands-on systems administration and IT infrastructure training.',
   location: 'Metro Manila, Philippines',
   photo: base + 'images/me.webp', // cutout with a transparent background, shown in the Hero
+  aboutPhoto: base + 'images/about.webp', // cutout shown in the middle of the About section
   pdfPhoto: base + 'images/me.jpg', // same photo on white, for the Portfolio PDF (pdfkit cannot read webp)
   resume: '', // plain public CV link for the Hero button. Leave empty: the CV is locked in Contact
   email: 'paulgamuzaran@gmail.com',

@@ -46,6 +46,7 @@ A file that is in `public/` but not referenced anywhere is still published and d
 export const profile = {
   name, role, tagline, location,
   photo,      // base + 'images/me.webp' (transparent cutout for the Hero)
+  aboutPhoto,  // base + 'images/about.webp', transparent cutout shown in the middle of About, '' for text only
   pdfPhoto,   // base + 'images/me.jpg' (same photo on white, used by the Portfolio PDF)
   resume,     // '' hides the Hero download button. The Resume and CV are in Contact, see "documents"
   email, github, linkedin,

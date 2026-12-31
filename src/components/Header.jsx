@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { profile } from '../content.js'
+import { profile, documents } from '../content.js'
 import { iconButton } from '../ui.js'
 
 const icon = iconButton
@@ -23,8 +23,14 @@ function Moon({ className }) {
   )
 }
 
+const resume = documents.find((d) => d.label === 'Resume') ?? documents[0]
+
 export default function Header({ links }) {
   const [open, setOpen] = useState(false)
+  // The Contact section has its own Resume button, so this one steps aside there
+  const [atContact, setAtContact] = useState(false)
+  // Phones: the name and the Resume button take turns in the same spot, every 2 seconds
+  const [showBtn, setShowBtn] = useState(false)
   const [active, setActive] = useState('')
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   const nav = useRef(null)
@@ -62,6 +68,23 @@ export default function Header({ links }) {
     return () => observer.disconnect()
   }, [links])
 
+  useEffect(() => {
+    const el = document.getElementById('contact')
+    if (!el) return
+    const observer = new IntersectionObserver(([e]) => setAtContact(e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (atContact) {
+      setShowBtn(false)
+      return
+    }
+    const id = setInterval(() => setShowBtn((v) => !v), 2000)
+    return () => clearInterval(id)
+  }, [atContact])
+
   function toggleTheme() {
     const next = !dark
     const apply = () => {
@@ -83,10 +106,57 @@ export default function Header({ links }) {
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-white/50 backdrop-blur-md dark:bg-slate-950/50">
-      <nav ref={nav} className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-0 px-4 py-2 sm:gap-x-4 sm:gap-y-1 sm:px-6 sm:py-2.5 lg:px-8">
-        <a href="#top" className="group mr-auto truncate font-bold hover:text-accent-ink">
-          <span aria-hidden="true" className="mr-1.5 text-accent-ink group-hover:animate-pulse">&gt;</span>{profile.name}
-        </a>
+      <nav ref={nav} className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-0 px-4 py-2 sm:gap-x-2 sm:gap-y-1 xl:gap-x-4 sm:px-6 sm:py-2.5 lg:px-8">
+        {/* Phones: name and Resume button share one spot and cross-fade. From sm up this wrapper disappears. */}
+        <div className="relative mr-auto grid min-w-0 sm:contents">
+          <a
+            href="#top"
+            className={`fade group col-start-1 row-start-1 mr-auto truncate font-bold hover:text-accent-ink ${showBtn ? 'max-sm:invisible max-sm:opacity-0' : ''}`}
+          >
+            <span aria-hidden="true" className="mr-1.5 text-accent-ink group-hover:animate-pulse">&gt;</span>{profile.name}
+          </a>
+          {resume && (
+            <a
+              href={`${import.meta.env.BASE_URL}documents/${resume.file}`}
+              download
+              tabIndex={showBtn ? undefined : -1}
+              className={`fade sheen relative col-start-1 row-start-1 flex h-10 items-center gap-2 justify-self-start overflow-hidden rounded-full bg-accent px-4 text-sm font-semibold whitespace-nowrap text-white shadow-sm shadow-accent/25 sm:hidden ${showBtn ? 'opacity-100' : 'invisible opacity-0'}`}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
+              </svg>
+              Download Resume
+            </a>
+          )}
+        </div>
+
+        {/* Desktop: when the button fades out at Contact, its wrapper folds to zero width (and takes
+            its flex gap with it), so the links settle as if the button was never there. */}
+        {resume && (
+          <div
+            className={`hidden shrink-0 transition-[grid-template-columns,margin] duration-500 sm:order-9998 sm:grid ${
+              atContact ? 'grid-cols-[0fr] sm:-mr-2 xl:-mr-4' : 'grid-cols-[1fr]'
+            }`}
+          >
+            <a
+              href={`${import.meta.env.BASE_URL}documents/${resume.file}`}
+              download
+              title={`Download ${resume.label}`}
+              aria-label={`Download ${resume.label}`}
+              tabIndex={atContact ? -1 : undefined}
+              className={`fade sheen relative min-w-0 overflow-hidden rounded-full bg-accent text-sm font-semibold text-white shadow-sm shadow-accent/25 hover:bg-blue-700 hover:shadow-md hover:shadow-accent/40 dark:hover:bg-blue-500 ${
+                atContact ? 'pointer-events-none invisible opacity-0' : 'opacity-100'
+              }`}
+            >
+              <span className="flex h-9 items-center justify-center gap-2 px-2.5 whitespace-nowrap xl:px-3.5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
+                </svg>
+                <span className="hidden xl:inline">Resume</span>
+              </span>
+            </a>
+          </div>
+        )}
 
         <button
           type="button"

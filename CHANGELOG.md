@@ -4,6 +4,17 @@ What changed over time, newest first. Dates are December 2026 unless stated.
 
 ## Open documents and new photo (30 Dec)
 
+- Navbar on phones: the name and a full "Download Resume" button take turns in the same spot (cross-fade every 2 seconds). Both the swap and the hide at the Contact section are a plain fade in and out on every device (no shrinking). On desktop the button's slot then folds to zero width, so the links settle as if the button was never there. A global `a, button` transition used to override Tailwind transitions, so fades on links use the `a.fade` class in `src/index.css`
+
+- Navbar: Resume download button with a white diagonal stripe that sweeps across it now and then. It steps aside when the Contact section is on screen, so only one Resume button shows (icon only on phones and below 1280 px)
+- Portrait breathes and the About cards float gently (CSS, transform only, off with reduced motion). Cards get pointer arrows toward the photo on desktop
+
+- Phones: About is a sandwich with speech bubbles pointing at the portrait. Hero is centered with the photo on top
+- Hero photo has the same glowing baseline as the About photo (shared `src/components/Portrait.jsx`)
+
+- About section redesign: portrait cutout in the middle (`public/images/about.webp`, `profile.aboutPhoto`) with the two paragraphs as cards on both sides and a glowing baseline under the photo (`src/components/About.jsx`)
+- Badges fade in one after another and get a light sweep on hover
+
 - New certification: Simplilearn SkillUP, Introduction to Cybercrime (Oct 2025)
 
 - The Portfolio PDF is now written under the name in `profile.pdf`, and the build warns (and fails on CI) when a Resume or CV listed in `documents` is missing. This prevents the .htm download caused by a name mismatch

@@ -65,14 +65,16 @@ All in `src/components/`. Every component is small and has one job.
 
 | File | Job |
 | --- | --- |
-| `Header.jsx` | Sticky top bar: name link, section links, theme toggle, mobile menu. Highlights the link of the section being read (IntersectionObserver). Theme switch uses the View Transitions API when available |
+| `Header.jsx` | Sticky top bar: name link, section links, Resume download button (sweeping stripe, hidden while the Contact section is visible; on phones it swaps places with the name every 2 seconds), theme toggle, mobile menu. Highlights the link of the section being read (IntersectionObserver). Theme switch uses the View Transitions API when available |
 | `Hero.jsx` | Role, name, tagline, buttons and photo. Lines appear one after another once `ready` is true |
 | `Section.jsx` | Section wrapper: `// Title` heading with an underline bar exactly as wide as the title (`w-fit`) |
 | `Reveal.jsx` | Wrapper that animates its children in when they scroll into view, once. Variants: `up`, `left`, `zoom` |
 | `Collapse.jsx` | Smooth open and close using a grid row transition. Closed content is `inert` and `invisible` so keyboard and screen readers skip it |
 | `ViewMore.jsx` | The View more / View less button. `icon={false}` is used when the button opens a popup |
 | `Education.jsx` | School cards (photo, logo, title, highlights) |
-| `Badges.jsx` | Badge slider in the Certifications card: scroll-snap row with previous and next buttons (disabled at the ends), swipe on phones. Shows entries that have a `badge` |
+| `Portrait.jsx` | Cutout photo with a soft glow behind it and a glowing baseline under it. Used by the Hero and About |
+| `About.jsx` | About section: portrait in the middle, the text split into cards on both sides on desktop. On phones a sandwich: first text above the photo, second below, as speech bubbles with a tail pointing at the portrait. Without `profile.aboutPhoto` it falls back to plain text cards |
+| `Badges.jsx` | Badge slider in the Certifications card: scroll-snap row with previous and next buttons (disabled at the ends), swipe on phones. Shows entries that have a `badge`. Each badge fades in (Reveal) and has a light sweep on hover |
 | `Certificate.jsx` | One certification. Plain text, or a button that opens an image dialog, or a link to a PDF (opens a new tab, which works on phones) |
 | `ProjectCard.jsx` | Card for one project. The whole card is clickable (`onClick` on the article). Inner links call `stopPropagation` |
 | `ProjectDialog.jsx` | Project details popup: image, overview, highlights, gallery, side facts |

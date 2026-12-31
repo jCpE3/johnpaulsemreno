@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Certificate from './Certificate.jsx'
+import Reveal from './Reveal.jsx'
 import { iconButton } from '../ui.js'
 
 // "Cisco Networking Academy: Networking Basics (Jun 2026)" -> title and date for the caption
@@ -52,24 +53,20 @@ export default function Badges({ items }) {
         aria-label="Certification badges"
         className="-mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pt-2 pb-3 motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {items.map((cert) => {
+        {items.map((cert, i) => {
           const { title, date } = parts(cert.name)
           return (
-            <li key={cert.name} className="w-32 shrink-0 snap-start sm:w-36">
+            <Reveal as="li" from="zoom" delay={i * 0.12} key={cert.name} className="w-32 shrink-0 snap-start sm:w-36">
               <Certificate cert={cert} className="group block w-full cursor-pointer text-left">
-                <img
-                  src={cert.badge}
-                  alt={`${title} badge`}
-                  width="160"
-                  height="160"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-square w-full rounded-2xl shadow-lg shadow-accent/25 ring-1 ring-accent/30 transition duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-accent/40 group-active:scale-[0.97]"
-                />
+                <span className="relative block overflow-hidden rounded-2xl shadow-lg shadow-accent/25 ring-1 ring-accent/30 transition duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-accent/40 group-active:scale-[0.97]">
+                  <img src={cert.badge} alt={`${title} badge`} width="160" height="160" loading="lazy" decoding="async" className="block aspect-square w-full" />
+                  {/* light sweep across the badge on hover */}
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+                </span>
                 {/* the badge already shows the course name, so only the date goes below */}
                 {date && <span className="mt-2 block text-xs text-slate-600 dark:text-slate-400">{date}</span>}
               </Certificate>
-            </li>
+            </Reveal>
           )
         })}
       </ul>
