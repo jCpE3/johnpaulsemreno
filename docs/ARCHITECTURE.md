@@ -35,8 +35,8 @@ The goal is that the opening animation is never slowed down by the heavy part of
 2. `main.jsx` imports the font, `index.css` and `Shell` only. The page itself is not in the first download.
 3. `Shell` renders `Background` (waves) and `Loader` (JP monogram) immediately.
 4. At 350 ms it downloads `App.jsx` with a dynamic `import()` (Vite splits it into its own chunk).
-5. It waits for three things: the download, a minimum of 2100 ms (so the animation can finish) and the browser `load` event.
-6. Then `App` is mounted behind the loader (`built`), waits 300 ms and two animation frames so it is painted.
+5. It waits for three things: the download, a minimum of 2800 ms (so the animation can finish) and the browser `load` event.
+6. Then `App` is mounted behind the loader (`built`). It waits 500 ms, then for the fonts (`document.fonts.ready`) and the decoded Hero photo, capped at 2500 ms so a slow network never traps the visitor, then two animation frames so the page is painted.
 7. The loader fades (`leaving`, 1200 ms). At the same moment `ready` becomes true and the Hero intro animation plays on a visible page.
 8. The loader is unmounted (`gone`).
 
@@ -65,7 +65,7 @@ All in `src/components/`. Every component is small and has one job.
 
 | File | Job |
 | --- | --- |
-| `Header.jsx` | Sticky top bar: name link, section links, Resume download button (sweeping stripe, hidden while the Contact section is visible; on phones it swaps places with the name every 2 seconds), theme toggle, mobile menu. Highlights the link of the section being read (IntersectionObserver). Theme switch uses the View Transitions API when available |
+| `Header.jsx` | Sticky top bar: name link, section links, Resume download button (sweeping stripe, hidden while the Contact section is visible; on phones it swaps places with the name on a timer: name 4 s, Resume 7 s, fades included), theme toggle, mobile menu. Highlights the link of the section being read (IntersectionObserver). Theme switch uses the View Transitions API when available |
 | `Hero.jsx` | Role, name, tagline, buttons and photo. Lines appear one after another once `ready` is true |
 | `Section.jsx` | Section wrapper: `// Title` heading with an underline bar exactly as wide as the title (`w-fit`) |
 | `Reveal.jsx` | Wrapper that animates its children in when they scroll into view, once. Variants: `up`, `left`, `zoom` |
@@ -95,6 +95,8 @@ Shared styling: `src/ui.js` exports class strings (`solid`, `outline`, `iconButt
 - Dark mode is the `dark` class on `<html>`. It is saved in `localStorage` (`theme`) inside try/catch because storage can be blocked.
 - Colors are CSS variables. Light values are on `html`, dark overrides on `html.dark`: `--color-accent`, `--color-accent-ink`, `--color-line`, `--color-edge`, `--color-card`, `--color-surface`, plus the background variables `--stage-*` and `--wave*`. To change the look of the whole site, change them there.
 - Phones (max width 40rem): `backdrop-filter` blur is turned off, cards get a more solid background and the header is solid. Blur is expensive on phones.
+- Weak devices (4 cores or less, or 4 GB or less): `main.jsx` adds the `lite` class to `<html>` and `index.css` applies the same light look as on phones. Nothing else changes.
+- While a popup (`dialog[open]`) is showing, the background animations are paused (`.stage` rule in `index.css`), so the popup scrolls at full speed.
 - Hover effects are inside `@media (hover: hover)` so touch screens never get stuck hover states.
 - Animations use `transform` and `opacity` only, and every one has a `prefers-reduced-motion` fallback.
 - Popups (`dialog`) fade and rise using `@starting-style` and `allow-discrete` transitions, so no JavaScript is needed for the animation.
@@ -176,7 +178,23 @@ Full guide and troubleshooting: [DEPLOYMENT.md](DEPLOYMENT.md).
 - For a popup with `h-auto`, use `md:h-fit` and `flex-auto` (not `flex-1`) for the scroll area, otherwise it stretches.
 - Anything in `public/` is served as-is and is public. Never put a PDF there that shows details you want private.
 
-## 11. How to test a change
+## 11. Performance design
+
+Target: 60 fps on common devices, measured as frame time (16.7 ms).
+
+| Cost | What was done |
+| --- | --- |
+| Heavy first download | Only the font, CSS and `Shell` load first. `App` is a separate chunk |
+| Work during the opening animation | The page is built only after the logo finished, then painted before the screen fades |
+| Background | Four SVG wave layers and a gradient, all CSS `transform` animations. Two layers are hidden on phones |
+| Blur | `backdrop-filter` is the most expensive effect. Off on phones and on weak devices |
+| Popups | Background animation is paused while a popup is open |
+| Scroll reveals | `Reveal` animates once, with `transform` and `opacity` only |
+| Reduced motion | Every animation has a fallback, and the loader waits only 400 ms |
+
+Measured in headless Chromium with software rendering and a 4x slower CPU (average frame time while on the About section): the animated background accounts for almost all of the cost on desktop; floating cards and the sheen are minor. Phones were already at 16.7 ms.
+
+## 12. How to test a change
 
 1. `npm run dev` and look at the page at phone width (375 px), tablet (768 px) and desktop (1440 px), in light and dark.
 2. Turn on "reduce motion" in the operating system once and reload.

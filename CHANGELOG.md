@@ -2,9 +2,17 @@
 
 What changed over time, newest first. Dates are December 2026 unless stated.
 
+## Optimization and docs (31 Dec)
+
+- Opening screen is longer (about 3 s) and waits for fonts and the Hero photo before it fades, with a 2.5 s safety cap
+- Weak devices (4 cores or less, 4 GB or less) get the phone look: no backdrop blur, more solid cards (`lite` class on `<html>`)
+- Background animation pauses while a popup is open
+- Header timer cleaned up: one timeout per phase with named constants. Unused transitions removed from `a.fade`
+- Docs: ARCHITECTURE updated with performance design, new UIUX.md and SDLC.md, README doc map
+
 ## Open documents and new photo (30 Dec)
 
-- Navbar on phones: the name and a full "Download Resume" button take turns in the same spot (cross-fade every 2 seconds). Both the swap and the hide at the Contact section are a plain fade in and out on every device (no shrinking). On desktop the button's slot then folds to zero width, so the links settle as if the button was never there. A global `a, button` transition used to override Tailwind transitions, so fades on links use the `a.fade` class in `src/index.css`
+- Navbar on phones: the name and a full "Download Resume" button take turns in the same spot (cross-fade on a timer). Both the swap and the hide at the Contact section are a plain fade in and out on every device (no shrinking). On desktop the button's slot then folds to zero width, so the links settle as if the button was never there. A global `a, button` transition used to override Tailwind transitions, so fades on links use the `a.fade` class in `src/index.css`
 
 - Navbar: Resume download button with a white diagonal stripe that sweeps across it now and then. It steps aside when the Contact section is on screen, so only one Resume button shows (icon only on phones and below 1280 px)
 - Portrait breathes and the About cards float gently (CSS, transform only, off with reduced motion). Cards get pointer arrows toward the photo on desktop

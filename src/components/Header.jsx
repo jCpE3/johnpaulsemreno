@@ -4,6 +4,9 @@ import { profile, documents } from '../content.js'
 import { iconButton } from '../ui.js'
 
 const icon = iconButton
+// Phone swap timing in ms (includes the 1 s fade)
+const NAME_MS = 4000
+const RESUME_MS = 7000
 const swap = 'absolute inset-0 motion-safe:transition-all motion-safe:duration-500'
 
 function Sun({ className }) {
@@ -29,7 +32,7 @@ export default function Header({ links }) {
   const [open, setOpen] = useState(false)
   // The Contact section has its own Resume button, so this one steps aside there
   const [atContact, setAtContact] = useState(false)
-  // Phones: the name and the Resume button take turns in the same spot, every 2 seconds
+  // Phones: the name and the Resume button take turns in the same spot, on a timer
   const [showBtn, setShowBtn] = useState(false)
   const [active, setActive] = useState('')
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
@@ -76,24 +79,14 @@ export default function Header({ links }) {
     return () => observer.disconnect()
   }, [])
 
+  // Name and Resume button take turns. One timer per phase, and the 1 s fades are included.
   useEffect(() => {
     if (atContact) {
       setShowBtn(false)
       return
     }
-
-    let timeout
-
-    const switchContent = () => {
-      setShowBtn((current) => !current)
-
-      // Resume visible for 5 seconds, name visible for 3 seconds
-      timeout = setTimeout(switchContent, showBtn ? 7000 : 4000)
-    }
-
-    timeout = setTimeout(switchContent, showBtn ? 7000 : 4000)
-
-    return () => clearTimeout(timeout)
+    const id = setTimeout(() => setShowBtn((v) => !v), showBtn ? RESUME_MS : NAME_MS)
+    return () => clearTimeout(id)
   }, [atContact, showBtn])
 
   function toggleTheme() {

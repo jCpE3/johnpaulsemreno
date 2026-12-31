@@ -5,9 +5,17 @@ import Loader from './components/Loader.jsx'
 // Timings in ms. The page is built while the logo is already finished and standing still,
 // so the animation never competes with heavy work, even on a slow phone.
 const FETCH_AT = 350 // start downloading the page once the logo animation is running
-const BUILD_AT = 2100 // earliest moment the page is built behind the screen
-const FADE_DELAY = 300 // let the page settle before the screen fades
+const BUILD_AT = 2800 // earliest moment the page is built behind the screen
+const FADE_DELAY = 500 // let the page settle before the screen fades
 const FADE_TIME = 1200
+const READY_CAP = 2500 // never wait longer than this for fonts and the hero photo
+
+// Fonts and the hero photo decoded, so nothing pops in while the screen fades
+function assetsReady() {
+  const hero = document.querySelector('img[fetchpriority="high"]')
+  const parts = [document.fonts?.ready, hero?.decode?.()].map((p) => Promise.resolve(p).catch(() => {}))
+  return Promise.race([Promise.all(parts), new Promise((r) => setTimeout(r, READY_CAP))])
+}
 
 export default function Shell() {
   const [App, setApp] = useState(null) // the page component, once downloaded
@@ -33,7 +41,7 @@ export default function Shell() {
         if (cancelled) return
         setBuilt(true)
         // two frames + a short pause: the page is painted before the screen starts to fade
-        return wait(FADE_DELAY).then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
+        return wait(FADE_DELAY).then(assetsReady).then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
       })
       .then(() => {
         if (cancelled) return

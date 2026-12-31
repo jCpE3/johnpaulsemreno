@@ -13,7 +13,7 @@ All text lives in plain JavaScript files, so updating the portfolio means editin
 - Every project opens its own details popup. Certificates open in a zoomable viewer
 - Resume and CV as open downloads (view in the browser or download, no password)
 - A Portfolio PDF that is generated from the same content on every build
-- Respects "reduce motion", works on phones, no heavy dependencies
+- Respects "reduce motion", works on phones, lighter look on weak devices, no heavy dependencies
 
 ## Quick start
 
@@ -41,7 +41,9 @@ Open the link it prints (http://localhost:5173). The page updates when you save 
 .
 |-- .github/workflows/deploy.yml   Builds and publishes to GitHub Pages on every push to main
 |-- docs/                          Detailed documentation (start here after this file)
-|   |-- ARCHITECTURE.md            How the code works, file by file
+|   |-- ARCHITECTURE.md            System architecture: how the code works, file by file
+|   |-- UIUX.md                    Design language, layouts, motion, accessibility
+|   |-- SDLC.md                    Planning, requirements, testing and release process
 |   |-- CONTENT.md                 How to edit every part of the portfolio
 |   `-- DEPLOYMENT.md              Publishing, base path, troubleshooting
 |-- public/                        Served as-is. Anything here is public
@@ -70,6 +72,8 @@ Open the link it prints (http://localhost:5173). The page updates when you save 
 
 - Change text, add a project, certificate or activity: [docs/CONTENT.md](docs/CONTENT.md)
 - Understand or change the code: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Design rules, layouts and motion: [docs/UIUX.md](docs/UIUX.md)
+- How work is planned, tested and released: [docs/SDLC.md](docs/SDLC.md)
 - Publish, fix a blank page, move to another host: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - What changed over time: [CHANGELOG.md](CHANGELOG.md)
 
