@@ -306,8 +306,13 @@ body {
    wins over the global "a, button" transition below and over Tailwind's transition utilities. */
 a.fade {
   transition:
-    opacity 0.5s ease, visibility 0.5s,
-    color 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+    opacity 1s ease-in-out,
+    visibility 1s ease-in-out,
+    max-width 1s ease-in-out,
+    scale 1s ease-in-out,
+    color 0.2s ease-out,
+    background-color 0.2s ease-out,
+    box-shadow 0.2s ease-out;
 }
 
 /* Motion for clicks, hovers and popups. Plain CSS, so it adds no JavaScript.

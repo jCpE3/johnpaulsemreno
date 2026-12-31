@@ -81,9 +81,20 @@ export default function Header({ links }) {
       setShowBtn(false)
       return
     }
-    const id = setInterval(() => setShowBtn((v) => !v), 2000)
-    return () => clearInterval(id)
-  }, [atContact])
+
+    let timeout
+
+    const switchContent = () => {
+      setShowBtn((current) => !current)
+
+      // Resume visible for 5 seconds, name visible for 3 seconds
+      timeout = setTimeout(switchContent, showBtn ? 7000 : 4000)
+    }
+
+    timeout = setTimeout(switchContent, showBtn ? 7000 : 4000)
+
+    return () => clearTimeout(timeout)
+  }, [atContact, showBtn])
 
   function toggleTheme() {
     const next = !dark
